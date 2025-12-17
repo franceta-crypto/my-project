@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document.getProperty('title')</title>
+    <!-- Link al CSS di Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('css/CMSvol2/styles.css') }}">
+</head>
+
+<body>
+    {# Recupera l'oggetto Pimcore CMSSETTINGS con ID 11:  #}
+    {% set oggetto = pimcore_object(11) %} 
+        {% if oggetto and oggetto.logoCMS %} 
+            {# Se l'oggetto esiste e ha un campo 'logoCMS', memorizza l'immagine e il nome #}
+            {% set publisherLogo = oggetto.logoCMS %}
+            {% set publisherName = oggetto.name %}
+        {% endif %}
+        
+        {# Parte comune a backend e frontend#}
+        {# Modalità di visualizzazione standard (frontend) #}
+        <header class="py-4 lg:py-8 z-20 absolute w-full standard-trans">
+                <div class="container">
+                    <div class="flex items-center justify-between">
+                        <button>
+                            {# Mostra il logo dell'editore recuperato da Pimcore #}
+                            <figure class="w-32 h-20">
+                                <img src="{{ publisherLogo.getFullPath() }}" alt="Logo" width="200" height="200" class="w-full standard-trans">
+                            </figure>                
+                        </button>
+                        <nav>
+                            <ul class="flex items-center space-x-4">
+                                <li class="text-18px lg:text-22px text-right">
+                                    {# Mostra il nome dell'editore #}
+                                    <h2>{{ publisherName }}</h2> 
+                                    <span class="opacity-40 italic">Editore</span>
+                                </li>
+                                <li class="relative cartheader">
+                                    {# Pulsante per aprire il carrello #}
+                                    <button class="w-31 h-5 flex items-center relative">
+                                        <span class="sr-only">Apri carrello</span>
+                                        <svg width="26" height="21" viewBox="0 0 26 21" xmlns="http://www.w3.org/2000/svg" class="">
+                                            <g fill="none" fill-rule="evenodd">
+                                                <path d="m24.53 5.5.938 15H.532l.938-15h23.06z" stroke="currentColor"></path>
+                                                <path d="M14 .5c1.481 0 2.826.586 3.815 1.538a5.486 5.486 0 0 1 1.639 3.246l-11.93.207A5.483 5.483 0 0 1 9.11 2.11 5.483 5.483 0 0 1 13 .5z" stroke="currentColor"></path>
+                                            </g>
+                                        </svg>
+                                    </button>
+                                </li>
+                                <li class="menuheader">
+                                    {# Pulsante per aprire il menu principale #}
+                                    <button class="w-31 h-5 flex items-center">
+                                        <span class="sr-only">Apri il menu</span> 
+                                        <span class="btn-menu standard-trans"></span>
+                                    </button>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+        {% if editmode %}
+        {% else %}
+        {% endif %}
+</body>
+
+</html>

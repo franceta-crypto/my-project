@@ -1,0 +1,31 @@
+{% if editmode %}
+    <div class="herocard-edit">
+    <div class="icon handshake">
+        <p>Icona herocard:</p>
+        {{ pimcore_image('herocard_image') }}
+    </div>
+        <h2>
+            Herocard title:
+            {{ pimcore_input('herocard_title') }}
+        </h2>
+        <p>
+            Herocard description:
+            {{ pimcore_input('herocard_description') }}
+        </p>            
+    </div>
+    
+{% else %}
+    {% set herocard_title = pimcore_input('herocard_title') %}
+    {% set herocard_description = pimcore_input('herocard_description') %}
+    {% set herocard_image = pimcore_image('herocard_image') %}
+    
+    {% if herocard_title and herocard_description and herocard_image %}
+            <div class="feature-box">
+            <div class="icon tablet">
+                <img src="{{ herocard_image.src }}" alt="Herocard Image">
+            </div>
+                <h2>{{ herocard_title }}</h2>
+                <p>{{ herocard_description }}</p>
+            </div>
+    {% endif %}
+{% endif %}

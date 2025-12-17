@@ -1,0 +1,40 @@
+{# /templates/Snippets/Header/default.html.twig #}
+
+{% set logo = pimcore_image('header_logo') %}
+{% if editmode %}
+    <div class="header-edit">
+        <h2>Header - Modifica</h2>
+
+        <p>Logo:</p>
+        {{ logo|raw }}
+
+        <h3>Menu Items:</h3>
+        {{ pimcore_areablock('header', {
+            'allowed': ['header']
+        }) }}
+    </div>
+{% else %}
+    <header class="site-header">
+    <div class="block_flex">
+        <div class="logo-and-toggle">
+            {% if logo and logo.src %}
+                <img src="{{ logo.src }}" alt="Logo" height="40" />
+            {% endif %}
+            <button id="hamburger-btn" class="hamburger">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+            </button>
+        </div>
+
+        <nav id="site-nav" class="nav">
+            <ul class="margin_bottom_zero">
+                {{ pimcore_areablock('header', {
+                    'allowed': ['header']
+                }) }}
+            </ul>
+        </nav>
+            </div>
+
+    </header>
+{% endif %}

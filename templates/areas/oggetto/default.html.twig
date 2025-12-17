@@ -1,0 +1,17 @@
+{% if editmode %}
+    <div class="oggetto-edit">
+        <p>
+            Articolo:
+            {{ pimcore_relation('nav_link', { 'types': ['object'] }) }}
+        </p>            
+    </div>
+{% else %}
+    {% set article = pimcore_relation('nav_link', { 'types': ['object'] }) %}
+    {% if article %}
+        {% set article = pimcore_object(article.id) %}
+        {% if article %}
+            <h1>{{ article.titolo }}</h1>
+            <p>{{ article.corpo }}</p>
+        {% endif %}
+    {% endif %}
+{% endif %}

@@ -1,0 +1,17 @@
+{% extends 'layout.html.twig' %}
+
+{% block body %}
+    <h1>Elenco degli EAN</h1>
+
+    <ul>
+        {% for ean in eanListing %}
+            <li>
+                <a href="{{ path('temp_show_by_slug', { slug: ean.getKey | url_encode }) }}">
+                    {{ ean.getTitolo }}
+                </a>
+            </li>
+        {% else %}
+            <li>Nessun EAN disponibile.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

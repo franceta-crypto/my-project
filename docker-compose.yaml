@@ -1,0 +1,137 @@
+services:
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: db  # Indica il servizio db per la connessione
+      PMA_USER: pimcore
+      PMA_PASSWORD: pimcore
+    ports:
+      - "8080:80"  # Esponi phpMyAdmin sulla porta 8080
+    networks:
+      - pimcore-network
+    depends_on:
+      - db
+
+  redis:
+    image: redis:alpine
+    command: [ redis-server, --maxmemory 128mb, --maxmemory-policy volatile-lru, --save "" ]
+    networks:
+      - pimcore-network
+
+  rabbitmq:
+    image: rabbitmq:alpine
+    volumes:
+      - pimcore-rabbitmq:/var/lib/rabbitmq/
+    networks:
+      - pimcore-network
+
+  db:
+    image: mariadb:10.11
+    ports:
+      - "3306:3306"
+    working_dir: /application
+    command: [ mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_general_ci, --innodb-file-per-table=1 ]
+    volumes:
+      - pimcore-database:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=ROOT
+      - MYSQL_DATABASE=pimcore
+      - MYSQL_USER=pimcore
+      - MYSQL_PASSWORD=pimcore
+    healthcheck:
+      test: [ "CMD-SHELL", "mysql -h db -u$$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE -e 'SHOW TABLES;'" ]
+      interval: 10s
+      retries: 6
+      start_period: 1m
+      timeout: 3s
+    networks:
+      - pimcore-network
+
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "82:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./.docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks:
+      - pimcore-network
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    environment:
+      COMPOSER_HOME: /var/www/html
+      PHP_IDE_CONFIG: serverName=localhost
+      PIMCORE_INSTALL_MYSQL_USERNAME: pimcore
+      PIMCORE_INSTALL_MYSQL_PASSWORD: pimcore
+      PIMCORE_INSTALL_MYSQL_PORT: 3306
+      PIMCORE_INSTALL_MYSQL_HOST_SOCKET: db
+      PIMCORE_INSTALL_MYSQL_DATABASE: pimcore
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+      - ./.docker/messenger.yaml:/var/www/html/config/packages/messenger.yaml:ro
+      - ./public/WP/js:/var/www/html/public/WP/js
+      - ./src:/var/www/html/src
+      - ./public:/var/www/html/public
+      - ./plugins:/var/www/html/plugins
+    networks:
+      - pimcore-network
+
+  supervisord:
+    user: '501:20' # set to your uid:gid
+    image: pimcore/pimcore:php8.3-supervisord-latest
+    depends_on:
+      rabbitmq:
+        condition: service_started
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+      - ./.docker/messenger.yaml:/var/www/html/config/packages/messenger.yaml:ro
+      - ./.docker/supervisord.conf:/etc/supervisor/conf.d/pimcore.conf:ro
+    networks:
+      - pimcore-network
+
+  test-db:
+    profiles: [ 'test' ]
+    extends: db
+    volumes:
+      - pimcore-test-database:/var/lib/mysql
+    networks:
+      - pimcore-network
+
+  test-php:
+    profiles: [ 'test' ]
+    extends: php
+    environment:
+      APP_ENV: test
+      PIMCORE_TEST_DB_DSN: ${PIMCORE_TEST_DB_DSN:-mysql://pimcore:pimcore@test-db/pimcore}
+      PIMCORE_INSTALL_ADMIN_USERNAME: pimcore
+      PIMCORE_INSTALL_ADMIN_PASSWORD: pimcore
+      PIMCORE_INSTALL_MYSQL_HOST_SOCKET: test-db
+    depends_on:
+      test-db:
+        condition: service_healthy
+    volumes:
+      - pimcore-test-var:/var/www/html/var
+      - pimcore-test-public-var:/var/www/html/public/var
+    networks:
+      - pimcore-network
+
+volumes:
+  pimcore-database:
+  pimcore-rabbitmq:
+  pimcore-test-database:
+  pimcore-test-var:
+  pimcore-test-public-var:
+
+networks:
+  pimcore-network:  # Usa la rete pimcore-network già definita

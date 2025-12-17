@@ -1,0 +1,47 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}
+    {{ page_title|default('Contemporary Bookstore') }}
+{% endblock %}
+
+{% block body %}
+    <header class="bglight">
+        <nav>
+            <ul>
+                <li><a href="{{ path('home_page_example') }}">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="{{ path('ean_listing') }}">Libri</a></li>
+                <li><a href="{{ path('autore_listing') }}">Autori</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="bglight">
+        <section class="hero">
+            <div class="text">
+                <h1>{{ hero_title|default('Connecting with Readers') }}</h1>
+                <p>{{ hero_description|default('Not just a place to buy books, but to be guided, enriched by cutting-edge technology, and engaged with events.') }}</p>
+            </div>
+            <div class="icon handshake"></div>
+        </section>
+
+        <section class="features">
+            <div class="feature-box">
+                <div class="icon tablet"></div>
+                <h2>{{ guidance_title|default('Personalized Guidance') }}</h2>
+                <p>{{ guidance_text|default('Receive curated book recommendations tailored to your tastes') }}</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon calendar"></div>
+                <h2>{{ events_title|default('Upcoming Events') }}</h2>
+                <p>{{ events_text|default('Join us for author talks, workshops, and community gatherings.') }}</p>
+            </div>
+        </section>
+
+        <section class="explore">
+            <h2>{{ explore_title|default('Explore Our Bookstore') }}</h2>
+            <img src="{{ asset('images/bookstore.jpg') }}" alt="{{ explore_alt|default('Bookstore interior') }}">
+        </section>
+    </main>
+{% endblock %}

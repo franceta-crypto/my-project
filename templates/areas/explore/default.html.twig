@@ -1,0 +1,26 @@
+{% if editmode %}
+    <div class="explore-edit">
+        <h1>
+            Explore card title:
+            {{ pimcore_input('explore_title') }}
+        </h1>
+    </div>
+    <div class="explore_image">
+        <p>Immagine libreria:</p>
+        {{ pimcore_image('explore_image') }}
+    </div>
+{% else %}
+    {% set explore_title = pimcore_input('explore_title') %}
+    {% set explore_image = pimcore_image('explore_image') %}
+    
+    {% if explore_title and explore_image %}
+        <div class="explore-box">
+            <div class="feature-content">
+                <h2>{{ explore_title }}</h2>
+                <div class="feature-img">
+                    <img src="{{ explore_image.src }}" alt="Bookstore interior">
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endif %}

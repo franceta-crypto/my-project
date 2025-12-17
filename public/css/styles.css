@@ -1,0 +1,285 @@
+/* Reset base */
+* {
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', sans-serif;
+    background: #A5A48E; /* Colore principale migliorato */
+}
+
+header {
+    background-color: #F3E1E9; /* Box/Header migliorato */
+}
+
+/* Header + Nav */
+header nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 30px;
+    padding: 40px;
+    background-color: #F3E1E9;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #103E55; /* Blu scuro leggibile */
+    font-weight: bold;
+    padding: 8px 16px;
+    transition: background 0.3s;
+}
+
+header nav ul li a:hover {
+    background: #356C8C; /* Hover blu elegante */
+    color: #fff;
+}
+
+.bglight {
+    background-color: #F3E1E9;
+}
+
+/* Hamburger Menu Styles */
+.hamburger {
+    display: none;
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    position: relative;
+    z-index: 100;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 30px;
+    height: 4px;
+    margin: 6px auto;
+    background-color: #222;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active .bar {
+    background-color: #356C8C;
+}
+
+.hamburger.active .bar1 {
+    transform: rotate(45deg);
+    position: absolute;
+    top: 16px;
+    width: 30px;
+}
+
+.hamburger.active .bar2 {
+    opacity: 0;
+}
+
+.hamburger.active .bar3 {
+    transform: rotate(-45deg);
+    position: absolute;
+    top: 16px;
+    width: 30px;
+}
+
+.nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 30px;
+    padding: 40px;
+    background-color: #F3E1E9;
+    transition: all 0.3s ease;
+}
+
+/* Hero section */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+}
+
+.hero .text {
+    flex: 1;
+    padding-right: 2rem;
+}
+
+.hero img {
+    max-width: 100%;
+    height: 300px;
+    flex: 1;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.feature-box {
+    background-color: #F3E1E9;
+    padding: 2rem;
+    text-align: center;
+    flex: 1 1 250px;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.feature-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.feature-img img {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid #A5A48E;
+}
+
+.explore {
+    text-align: center;
+    padding: 2rem;
+}
+
+.explore img {
+    width: 80%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border: 3px solid #A5A48E;
+}
+
+.explore-box {
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem auto;
+    max-width: 1000px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-item img {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-height: 500px;
+    object-fit: cover;
+}
+
+.block_flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 3px solid #A5A48E;
+}
+
+.margin_bottom_zero {
+    margin-bottom: 0px;
+}
+
+.carousel-inner {
+    max-height: 300px;
+}
+
+img, svg {
+    width: 100px;
+    height: auto;
+}
+
+.carousel-caption.d-none.d-md-block {
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+
+    .block_flex {
+        display: block;
+    }
+
+    .logo-and-toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .hamburger {
+        display: block;
+        z-index: 1000;
+    }
+
+    .nav {
+        display: none;
+        width: 100%;
+        left: 0;
+        background-color: rgba(255, 234, 201, 0.9);
+        z-index: 999;
+        overflow-y: auto;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .nav.active {
+        display: block;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        background-color: #F3E1E9;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .hero img {
+        margin-top: 1rem;
+        max-width: 80%;
+    }
+
+    .hero img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .features {
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .feature-box {
+        margin: 0 auto 1.5rem;
+    }
+
+    .explore-box {
+        width: 95%;
+        padding: 2rem 1rem;
+        max-width: 100%;
+    }
+
+    .feature-content {
+        gap: 1rem;
+    }
+
+    .explore img {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        border: 3px solid #A5A48E;
+    }
+}

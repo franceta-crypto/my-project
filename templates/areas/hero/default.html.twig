@@ -1,0 +1,30 @@
+{% if editmode %}
+    <div class="hero-edit">
+        <h1>
+            Hero title:
+            {{ pimcore_input('hero_title') }}
+        </h1>
+        <p>
+            Hero description:
+            {{ pimcore_input('hero_description') }}
+        </p>            
+    </div>
+    <div class="icon handshake">
+        <p>Icona:</p>
+        {{ pimcore_image('hero_image') }}
+    </div>
+{% else %}
+    {% set hero_title = pimcore_input('hero_title') %}
+    {% set hero_description = pimcore_input('hero_description') %}
+    {% set hero_image = pimcore_image('hero_image') %}
+    
+    {% if hero_title and hero_description and hero_image %}
+        <section class="hero bglight">
+            <div class="text">
+                <h1>{{ hero_title }}</h1>
+                <p>{{ hero_description }}</p>
+            </div>
+                <img src="{{ hero_image.src }}" alt="Hero Image">
+        </section>
+    {% endif %}
+{% endif %}

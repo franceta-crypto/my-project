@@ -1,0 +1,20 @@
+{% extends 'CMSvol2/layout.html.twig' %}
+
+{% block body %}
+    {% block content %}
+        {% if editmode %}
+            Header:
+        {% endif %}
+        {{ pimcore_snippet('header') }}
+        
+
+        {% if editmode %}
+            Footer:
+        {% endif %}
+        {{ pimcore_snippet('footer') }}
+    {% endblock %}      
+{% endblock %}
+
+
+
+

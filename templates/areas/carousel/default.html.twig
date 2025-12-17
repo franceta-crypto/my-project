@@ -1,0 +1,50 @@
+{% if editmode %}
+    <!-- In modalità Edit: Mostra solo il blocco informativo -->
+    <div class="carousel-inner">
+        {% set activeSet = false %}
+        {% for i in 0..1 %}
+            <div class="carousel-item{% if not activeSet %} active{% set activeSet = true %}{% endif %}">
+                <div class="p-3 bg-light border mb-2">
+                    <p>Immagine #{{ i + 1 }}: {{ pimcore_image('carousel_image_' ~ i) }}</p>
+                    <p>Titolo: {{ pimcore_input('carousel_title_' ~ i) }}</p>
+                    <p>Link: {{ pimcore_link('carousel_link_' ~ i) }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+<div id="carouselExampleAutoplay" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+    <div class="carousel-inner">
+        {% set activeSet = false %}
+        {% for i in 0..1 %}
+            {% set image = pimcore_image('carousel_image_' ~ i, { "thumbnail": "carousel" }) %}
+            {% set title = pimcore_input('carousel_title_' ~ i) %}
+            {% set link = pimcore_link('carousel_link_' ~ i) %}
+            {% if image %}
+                <div class="carousel-item{% if not activeSet %} active{% set activeSet = true %}{% endif %}">
+                    <img src="{{ image.src }}" class="d-block w-100" alt="{{ image.alt|default('') }}" style="max-height: 500px; object-fit: cover;">
+                    {% if title and link and link.href %}
+                        <div class="carousel-caption d-none d-md-block">
+                            <p>
+                                <a href="{{ link.href }}" target="_blank" class="text-white text-decoration-none">
+                                    {{ title }}
+                                </a>
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplay" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Precedente</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplay" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Successivo</span>
+    </button>
+</div>
+{% endif %}
+

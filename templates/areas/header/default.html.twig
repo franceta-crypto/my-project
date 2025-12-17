@@ -1,0 +1,23 @@
+{% if editmode %}
+    <div class="header-edit">
+        <p>
+            Label:
+            {{ pimcore_input('nav_label') }}
+        </p>
+        <p>
+            Link:
+            {{ pimcore_relation('nav_link', { 'types': ['document'] }) }}
+        </p>            
+    </div>
+{% else %}
+    {% set label = pimcore_input('nav_label') %}
+    {% set link = pimcore_relation('nav_link', { 'types': ['document'] }) %}
+
+    {% if label and link %}
+        <li style="list-style:none;display:inline-block;margin-right:20px;">
+            <a href="{{ link.getFullPath() }}" style="text-decoration:none;color:#333;">
+                {{ label }}
+            </a>
+        </li>
+    {% endif %}
+{% endif %}

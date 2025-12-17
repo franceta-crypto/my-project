@@ -1,0 +1,16 @@
+{% extends 'layout.html.twig' %}
+
+{% block body %}
+    <h1>{{ temp.getTitolo }}</h1>
+
+    {% if autore %}
+        <p>
+            Autore:
+            <a href="{{ path('autore_detail', { slug: autore.key | url_encode }) }}">
+                {{ autore.getNome }}
+            </a>
+        </p>
+    {% else %}
+        <p>Autore: {{ temp.getAutore }}</p>
+    {% endif %}
+{% endblock %}

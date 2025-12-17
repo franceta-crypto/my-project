@@ -1,0 +1,18 @@
+{% extends 'layout.html.twig' %}
+
+{% block body %}
+    <h1>{{ autore.getNome }}</h1>
+
+    <h2>Libri di {{ autore.getNome }}:</h2>
+    <ul>
+        {% for libro in libri %}
+            <li>
+                <a href="{{ path('temp_show_by_slug', { slug: libro.key | url_encode }) }}">
+                    {{ libro.getTitolo }}
+                </a>
+            </li>
+        {% else %}
+            <li>Nessun libro disponibile.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

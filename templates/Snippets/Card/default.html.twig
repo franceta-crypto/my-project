@@ -1,0 +1,9 @@
+{% if editmode %}
+    {{ pimcore_areablock('card_container', {
+        'allowed': ['card', 'landscape'],
+    }) }}
+{% else %}
+    <div class="card-container">
+        {{ pimcore_areablock('card_container') }}
+    </div>
+{% endif %}

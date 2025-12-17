@@ -1,0 +1,16 @@
+{% extends 'layout.html.twig' %}
+
+{% block body %}
+    <h1>Autori</h1>
+    <ul>
+        {% for autore in autori %}
+            <li>
+                <a href="{{ path('autore_detail', { slug: autore.getKey }) }}">
+                    {{ autore.getNome }}
+                </a>
+            </li>
+        {% else %}
+            <li>Nessun autore trovato.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

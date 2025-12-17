@@ -1,0 +1,32 @@
+{% if editmode %}
+    <div class="oggetto-edit">
+        <p>
+            Card verticale
+            {{ pimcore_relation('nav_link', { 'types': ['object'] }) }}
+        </p>
+        <p>
+            Immagine:
+            {{ pimcore_image('image') }}
+        </p>            
+    </div>
+{% else %}
+    {% set article = pimcore_relation('nav_link', { 'types': ['object'] }) %}
+    {% set image = pimcore_image('image') %}
+
+    {% if article and image %}
+        {% set article = pimcore_object(article.id) %}
+        {% if article %}
+        {% block stylesheets %}
+  <link rel="stylesheet" href="{{ asset('css/card.css') }}">
+{% endblock %}
+        <div class="card">
+        <img src="{{ image.src }}" class="poster">
+        <h1>{{ article.titolo }}</h1>
+        <p> {{ article.corpo }}</p>
+      </div>
+        {% endif %}
+    {% endif %}
+{% endif %}
+{% block javascripts %}
+  <script src="{{ asset('js/card.js') }}"></script>
+{% endblock %}

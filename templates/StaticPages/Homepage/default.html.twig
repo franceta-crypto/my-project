@@ -1,0 +1,35 @@
+{% extends 'layout.html.twig' %}
+
+{% block body %}
+        {% block content %}
+        {{ pimcore_snippet('header') }}
+        {{ pimcore_snippet('carousel') }}
+        {{ pimcore_snippet('card') }}
+
+        <main>
+        
+        {#{{ pimcore_areablock('hero', {
+            'allowed': ['hero'],
+            'max': 1
+        }) }} 
+        <section class="features bglight">
+        {{ pimcore_areablock('herocard', {
+            'allowed': ['herocard'],
+        }) }} 
+        </section>
+        <section class="explore bglight">
+        {{ pimcore_areablock('explore', {
+            'allowed': ['explore'],
+        }) }}#}
+        <section class="cover bglight">
+        {{ pimcore_areablock('cover', {
+            'allowed': ['cover'],
+        }) }} 
+        </main>   
+    {% endblock %}
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}
+
+

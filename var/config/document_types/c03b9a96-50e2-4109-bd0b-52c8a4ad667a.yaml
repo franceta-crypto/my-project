@@ -1,0 +1,14 @@
+pimcore:
+    documents:
+        doc_types:
+            definitions:
+                c03b9a96-50e2-4109-bd0b-52c8a4ad667a:
+                    name: 'Home Page'
+                    group: ''
+                    controller: null
+                    template: null
+                    type: page
+                    priority: 0
+                    creationDate: 1759602142
+                    modificationDate: 1759602159
+                    staticGeneratorEnabled: false
